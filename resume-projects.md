@@ -44,7 +44,7 @@ Stockroom 到期交班可查即將到期與已回收的保留，透過 SQLite �
 
 ### 轉乘規劃與離線地圖
 
-以 Python 共用班表掃描，比較多個上下車站與首尾步行的跨午夜門到門行程。把旅客預留的緩衝加到每次轉乘，並納入定向通道、延誤與無階梯條件。用 120 份合成班表窮舉核對兩個查詢方向與不同緩衝，並驗證多一秒就錯過到站期限的案例。下車後重規劃將目前月台接到第一段步行，沿用定向、無階梯與服務異動，並驗證晚一秒後改搭接駁車或已無可行班次。[實作與重跑](https://github.com/peca12968/transfer-clock/blob/803875531d94e80ccf4763b6f8e0177f00a69ff1/README.md) · [CI](https://github.com/peca12968/transfer-clock/actions/runs/46949043073)
+以 Python 共用班表掃描，比較多個上下車站與首尾步行的跨午夜門到門行程。把旅客預留的緩衝加到每次轉乘，並納入定向通道、延誤與無階梯條件。用 120 份合成班表窮舉核對兩個查詢方向與不同緩衝，並驗證多一秒就錯過到站期限的案例。下車後重規劃將目前月台接到第一段步行，沿用定向、無階梯與服務異動，並驗證晚一秒後改搭接駁車或已無可行班次。用同一組轉乘條件比較原班表與異動後結果，可核對跨午夜時間差及失去可搭班次的情況。[實作與重跑](https://github.com/peca12968/transfer-clock/blob/17fdba34239e0f7b632341443ecbb3c711917fc0/README.md) · [CI](https://github.com/peca12968/transfer-clock/actions/runs/46989390245)
 
 原本的 Python 查詢由 WebAssembly 在瀏覽器執行。可匯入單日班表與異動、查抵達期限或下車後接續班次，並下載 JSON。30 組跨午夜、延誤、跨月台及無階梯查詢與原生 CLI 逐筆比對一致。[私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/transfer-clock/)
 
