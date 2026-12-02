@@ -16,6 +16,7 @@
 - **全文檢索與 WebAssembly**　選取 Markdown 檔案或資料夾，以 SQLite FTS5 搜尋中英文手冊，核對原文及行號。[手冊全文檢索線上試用](https://peca-app-demos.peca12968.chatgpt.site/handbook-search/)
 - **時刻表查詢**　匯入跨午夜班表與異動，在瀏覽器執行原本的 Python 查詢，比較抵達期限與轉乘餘裕。[轉乘規劃線上試用](https://peca-app-demos.peca12968.chatgpt.site/transfer-clock/)
 - **瀏覽器端文件轉換**　選取 PDF 頁面，下載保留影像、可選文字與列印版面的離線 HTML。[PDF 轉 HTML 線上試用](https://peca-app-demos.peca12968.chatgpt.site/document-to-html/)
+- **瀏覽器端 .NET**　原有 C# 六語詞庫與禮貌模式以 WebAssembly 在瀏覽器執行，測試核對 36 組語言方向及句型變數。[聲譯線上試用](https://peca-app-demos.peca12968.chatgpt.site/voice-translator/) · [CI](https://github.com/peca12968/VoiceTranslator/actions/runs/46961852212)
 - **資料與實驗工程**　從同一份曝光紀錄逐人核對版本並檢查分流比例。[功能分流與曝光稽核](https://github.com/peca12968/ci-impact-planner/tree/main/modules/rollout-lab)
 - **平台與可靠性工程**　在持續寫入的庫存服務取得 SQLite 備份，用實際還原核對已提交的狀態。[庫存復原演練](https://github.com/peca12968/hey-table/tree/main/modules/sqlite-recovery-drill)
 
