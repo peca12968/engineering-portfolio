@@ -8,7 +8,7 @@
 
 ## 依職缺挑一個作品開始
 
-- **AI 品質評測**　固定題庫和評讀條件，逐題檢查改版是否造成退步。用合成資料重現「總通過數增加，單題卻退步」的發布閘門。[離線評測實作與重跑](examples/assistant-eval/README.md)
+- **AI 品質評測**　固定題庫和評讀條件，逐題檢查改版是否造成退步。用合成資料重現「總通過數增加，單題卻退步」的發布閘門。[離線評測實作與重跑](examples/assistant-eval/README.md) · [私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/assistant-eval/)
 - **原生圖形與效能**　用 C++20 重跑 Aevrynd 的網格射線測試，觀察共用網格的 BVH 如何建立、重用及清除後重建。[原生 BVH 實測與重跑](examples/aevrynd-bvh/README.md)
 - **後端工程**　以批號查各品項的期限、已出貨量、保留量及可用庫存。用兩個 FastAPI 實例競爭 SQLite 寫入鎖，核對整批取消前後的數量及時間。[Stockroom Reservations](https://github.com/peca12968/hey-table/blob/70f83c0e8c1253d7f0ee5481524d9fc04ee981ca/modules/stockroom-reservations/README.md)
 - **前端工程**　用兩個瀏覽器分頁重現交班衝突，檢查合併後的鍵盤焦點和儲存結果。[交班紀錄與衝突合併](https://github.com/peca12968/handoff-desk)
@@ -31,7 +31,7 @@
 | [知識檢索與工單派送](https://github.com/peca12968/handbook-search) | SQLite FTS5、BM25、Faiss、TF-IDF、ONNX Runtime、Python | 保留 BM25 排名及舊引用，以檔案雜湊確認改名後的唯一來源。重複檔案列出候選，可依手冊目錄縮小範圍。同庫支援工單模型上線檢查。 | [實作](https://github.com/peca12968/handbook-search/blob/be35e005a1e1faf64a4ff4fb4f1d05cfee95db8b/README.md) · [測試](https://github.com/peca12968/handbook-search/blob/be35e005a1e1faf64a4ff4fb4f1d05cfee95db8b/test_renames.py) · [CI](https://github.com/peca12968/handbook-search/actions/runs/46948019913) |
 | [服務觀測與執行可靠性](https://github.com/peca12968/slo-window) | React、TypeScript、.NET、OpenTelemetry、JFR、Go、PostgreSQL | 按路由拆解錯誤預算，以 BigInt 核對超額、餘額與整體差額。另可在相同 UTC 截止日比較 2 天與 7 天的消耗，保留缺日與零流量狀態。 可在瀏覽器匯入 CSV 並下載同一份含逐日觀測及路由差額的 JSON 報表。 | [實作](https://github.com/peca12968/slo-window/blob/146a5c1848fd365f753e1f7a303f5f06c3a8fc64/README.md) · [測試](https://github.com/peca12968/slo-window/blob/146a5c1848fd365f753e1f7a303f5f06c3a8fc64/browser-tests/dashboard.spec.ts) · [CI](https://github.com/peca12968/slo-window/actions/runs/46934303941) |
 | [工程發布與測試工具](https://github.com/peca12968/ci-impact-planner) | Git、Node.js、Python、JUnit XML、OpenAPI、Playwright、ICU、Go | 從 Git 變更選出下游測試，再按相依順序列出所需建置。只改網頁時，範例建置 4 個專案，並執行 2 個專案的測試。完工回報綁定計畫指紋與 Git 比較資訊，可攔下漏跑、失敗及過早啟動，並用兩個實際提交驗證同測試範圍的舊回報會被拒絕。 網頁版可用自訂相依與變更路徑計算計畫，並用相同的指紋核對回報。 | [實作](https://github.com/peca12968/ci-impact-planner/blob/6ba57e17a4e0184442b7e2a51c9642a7d4e0b6aa/README.md) · [測試](https://github.com/peca12968/ci-impact-planner/blob/6ba57e17a4e0184442b7e2a51c9642a7d4e0b6aa/test/run-check.test.js) · [CI](https://github.com/peca12968/ci-impact-planner/actions/runs/46937342502) |
-| [離線文件轉 HTML](https://github.com/peca12968/document-to-html) | Python、PDFium、Pillow、OpenCV、HTML、Playwright | 桌面與命令列可指定來源頁碼，輸出可搜尋的圖片版或結構化 HTML。保留來源頁碼與 OCR 提醒，並在真實瀏覽器驗證只列印選取頁面。 | [實作](https://github.com/peca12968/document-to-html/blob/c006ecbf49b8aaa28715ac200037eacb5a04fb7d/README.md) · [測試](https://github.com/peca12968/document-to-html/blob/c006ecbf49b8aaa28715ac200037eacb5a04fb7d/tests/test_page_selection.py) · [CI](https://github.com/peca12968/document-to-html/actions/runs/45355375138) |
+| [離線文件轉 HTML](https://github.com/peca12968/document-to-html) | Python、PDFium、Pillow、OpenCV、HTML、Playwright | 桌面與命令列可指定來源頁碼，輸出可搜尋的圖片版或結構化 HTML。保留來源頁碼與 OCR 提醒，並在真實瀏覽器驗證只列印選取頁面。 | [實作](https://github.com/peca12968/document-to-html/blob/9734cc02e0f75742b77cb8aaa2da91bbf3d60a30/README.md) · [測試](https://github.com/peca12968/document-to-html/blob/9734cc02e0f75742b77cb8aaa2da91bbf3d60a30/tests/test_page_selection.py) · [CI](https://github.com/peca12968/document-to-html/actions/runs/46952327596) |
 
 ## 履歷連結稽核
 

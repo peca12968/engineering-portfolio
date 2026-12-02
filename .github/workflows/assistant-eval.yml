@@ -50,3 +50,9 @@ jobs:
       - run: python -B -m unittest discover -s examples/assistant-eval -v
         env:
           ASSISTANT_EVAL_REFERENCE: assistant-reference
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm --prefix examples/assistant-eval/web ci --ignore-scripts
+      - run: npm --prefix examples/assistant-eval/web run build -- ../../../assistant-reference
+      - run: npm --prefix examples/assistant-eval/web test

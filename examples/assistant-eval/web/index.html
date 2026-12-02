@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 回答評測 · Personal AI Assistant</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./workbench.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="https://peca-github-demo.peca12968.chatgpt.site/">返回作品集</a>
+      <h1>AI 回答評測</h1>
+      <p>比較兩版評測報告，找出總分上升時仍有退步的題目。</p>
+    </header>
+    <section class="panel" aria-labelledby="input-title">
+      <h2 id="input-title">準備報告</h2>
+      <form id="sample-form">
+        <fieldset id="sample-fields" class="row" disabled>
+          <label>合成情境
+            <select id="scenario">
+              <option value="regression">整體改善，但漏掉引用行號</option>
+              <option value="improved">逐題全面改善</option>
+              <option value="pending">有題目待評讀</option>
+              <option value="reviewer">評讀者更換</option>
+            </select>
+          </label>
+          <button>比較範例</button>
+          <details class="sample-downloads">
+            <summary>下載範例輸入</summary>
+            <div class="row">
+              <button type="button" class="secondary" id="sample-suite">題庫 JSON</button>
+              <button type="button" class="secondary" id="sample-baseline">基準版 JSON</button>
+              <button type="button" class="secondary" id="sample-candidate">候選版 JSON</button>
+            </div>
+          </details>
+        </fieldset>
+      </form>
+      <details>
+        <summary>選擇自己的評測報告</summary>
+        <form id="file-form">
+          <fieldset id="file-fields" class="row" disabled>
+            <label>原始題庫 JSON <input id="suite" type="file" accept=".json,application/json" required></label>
+            <label>基準版報告 JSON <input id="baseline" type="file" accept=".json,application/json" required></label>
+            <label>候選版報告 JSON <input id="candidate" type="file" accept=".json,application/json" required></label>
+            <button>比較本機報告</button>
+          </fieldset>
+          <p class="hint">每個 JSON 檔案最多 32 MiB。請使用同一份原始題庫，保留檔案內容原樣。</p>
+        </form>
+      </details>
+      <p class="hint">使用已有的評讀結果。檔案在瀏覽器內處理。</p>
+      <p id="status" role="status">正在載入評測程式…</p>
+    </section>
+    <section aria-labelledby="result-title">
+      <div class="result-head">
+        <h2 id="result-title">比較結果</h2>
+        <button id="download" type="button" disabled>下載比較結果</button>
+      </div>
+      <div id="result" class="panel" hidden>
+        <p id="verdict"></p>
+        <dl id="counts">
+          <div><dt>基準通過</dt><dd id="before"></dd></div>
+          <div><dt>候選通過</dt><dd id="after"></dd></div>
+          <div><dt>已配對題目</dt><dd id="paired"></dd></div>
+        </dl>
+        <div id="warnings" hidden><h3>阻擋原因</h3><ul id="reasons"></ul></div>
+        <table>
+          <caption>逐題結果</caption>
+          <thead><tr><th scope="col">題目</th><th scope="col">基準</th><th scope="col">候選</th><th scope="col">退步項目</th></tr></thead>
+          <tbody id="cases"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer><a href="https://github.com/peca12968/engineering-portfolio/tree/main/examples/assistant-eval">評測格式與原始碼</a></footer>
+  </main>
+</body>
+</html>
