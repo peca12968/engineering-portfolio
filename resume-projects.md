@@ -20,7 +20,7 @@ Stockroom 到期交班可查即將到期與已回收的保留，透過 SQLite �
 
 ### 工程發布與測試工具
 
-以 Node.js 與 Git 規劃受影響的測試與所需的上游建置，為只需建置的專案列出使用其產物的下游。用 64 張相依圖及 1,024 組變更情境核對範圍與順序，並以實際分支推送驗證固定讀取提交內的相依清單。完工回報綁定計畫指紋與 Git 比較資訊，可攔下漏跑、失敗及過早啟動，並用兩個實際提交驗證同測試範圍的舊回報會被拒絕。 網頁版可用自訂相依與變更路徑計算計畫，並用相同的指紋核對回報。[實作與重跑](https://github.com/peca12968/ci-impact-planner/blob/4a5b0799f844c64ef072927a3101a093d7d37ae5/README.md) · [CI](https://github.com/peca12968/ci-impact-planner/actions/runs/46975257390) · [私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/ci-impact/)
+以 Node.js 與 Git 規劃受影響的測試與所需的上游建置，為只需建置的專案列出使用其產物的下游。用 64 張相依圖及 1,024 組變更情境核對範圍與順序，並以實際分支推送驗證固定讀取提交內的相依清單。完工回報綁定計畫指紋與 Git 比較資訊，可攔下漏跑、失敗及過早啟動，並用兩個實際提交驗證同測試範圍的舊回報會被拒絕。 網頁版可用自訂相依與變更路徑計算計畫，並用相同的指紋核對回報。瀏覽器與 CLI 共用相依路徑說明，支援直接變更、上游建置和全量驗證。選擇原因可隨原計畫 ID 匯出。[實作與重跑](https://github.com/peca12968/ci-impact-planner/blob/e4a6f3484ceb283d30fe63a0dd16fefe83b81410/README.md) · [CI](https://github.com/peca12968/ci-impact-planner/actions/runs/46992182310) · [私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/ci-impact/)
 
 發布版本查核可讀取網站部署清單與 GitHub Actions，驗證 CI 回報屬於指定提交、分支和流程，並區分仍待部署、更新的部署或提交分岔。[私人線上試玩](https://peca-app-demos.peca12968.chatgpt.site/ci-impact/release.html)
 
