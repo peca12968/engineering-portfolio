@@ -54,6 +54,6 @@ Stockroom 到期交班可查即將到期與已回收的保留，透過 SQLite �
 
 ### 離線文件轉 HTML
 
-以 Python、PDFium 和 OpenCV 實作離線文件轉換，讓桌面與命令列可指定頁碼及範圍。圖片版和結構化 HTML 共用選頁邏輯，保留來源頁碼與 OCR 診斷。以 Playwright 核對輸出的搜尋結果及列印頁數。[實作與重跑](https://github.com/peca12968/document-to-html/blob/9734cc02e0f75742b77cb8aaa2da91bbf3d60a30/README.md) · [CI](https://github.com/peca12968/document-to-html/actions/runs/46952327596)
+以 Python、PDFium 和 OpenCV 實作離線文件轉換，讓桌面與命令列可指定頁碼及範圍。圖片版和結構化 HTML 共用選頁邏輯，保留來源頁碼與 OCR 診斷。以 Playwright 核對輸出的搜尋結果及列印頁數。可搜尋已轉換頁面，點結果跳到來源頁碼並標記原文。旋轉頁、文字轉義和離線輸出皆有驗證。[實作與重跑](https://github.com/peca12968/document-to-html/blob/db5bcf2dbf3782442ebb130534ee8f2cfb34734c/README.md) · [CI](https://github.com/peca12968/document-to-html/actions/runs/46993790038)
 
 網頁可選取本機 PDF，輸出指定原始頁碼、旋轉頁面和可選取的透明文字層，下載後可離線開啟及列印。Windows 桌面版可直接在 exFAT 匯出，並保護轉換期間其他程式建立的同名檔案。[私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/document-to-html/)
