@@ -2,6 +2,22 @@
 
 這份實測以 Aevrynd 指定提交的 C++20 查詢路徑為準。上游基準在 128×128 格子的合成地形上，讓八個場景物件共用同一份網格，並以 512 條向下射線驗證命中。MSVC 19.44 x64 的樣本中，每份網格有 32,768 個三角形，每條射線平均檢查 16 個候選三角形、23 個 BVH 節點。基準驗證整批只建立一次索引。
 
+## 私人線上 Demo
+
+在[Aevrynd 網格射線查詢](https://peca-app-demos.peca12968.chatgpt.site/aevrynd-bvh/) 可點選地形或輸入射線座標、方向和距離。場景有兩個使用同一份網格的物件，其中之一有旋轉與非等比縮放。每次操作都會用 BVH 和逐三角形掃描各查一次，顯示命中位置、檢查量與索引建立次數。清除索引後可觀察下一次查詢重建。
+
+網頁用 WebAssembly 執行固定版本的 Aevrynd C++ 網格索引、節點巡覽及射線相交函式。建置會核對上游檔案的 SHA-256，再取出所需的程式段落。網頁版使用單執行緒快取，桌面版的 DirectX 12 渲染可使用原始引擎。
+
+本機需 Node.js 24 與 [Emscripten SDK](https://emscripten.org/docs/getting_started/downloads.html) 4.0.23。環境中可執行 `em++` 後，從作品集根目錄執行：
+
+```sh
+node examples/aevrynd-bvh/web/build.mjs
+node --test examples/aevrynd-bvh/web/engine.test.mjs
+python -m http.server 8000 --bind 127.0.0.1 --directory examples/aevrynd-bvh/web/dist
+```
+
+開啟 `http://127.0.0.1:8000/`。測試會重跑下方的三個快取階段，並在四種網格大小檢查傾斜射線、距離限制與未命中結果。
+
 ## 觀察共用索引
 
 `BvhProbe.cpp` 直接呼叫引擎的 `Scene3D::Raycast`，用另一份 8,192 個三角形的網格量測三個階段。

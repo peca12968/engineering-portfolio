@@ -52,3 +52,22 @@ jobs:
               throw 'Native cache transitions differ from the published evidence'
           }
           $actual | ConvertTo-Json -Depth 8
+  browser-bvh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Compile and compare the WebAssembly mesh query
+        shell: bash
+        run: |
+          set -e
+          git clone --branch 4.0.23 --depth 1 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          "$RUNNER_TEMP/emsdk/emsdk" install 4.0.23
+          "$RUNNER_TEMP/emsdk/emsdk" activate 4.0.23
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          node examples/aevrynd-bvh/web/build.mjs
+          node --test examples/aevrynd-bvh/web/engine.test.mjs

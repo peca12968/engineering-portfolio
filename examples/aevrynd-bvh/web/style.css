@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+:root { font-family: system-ui, "Microsoft JhengHei", sans-serif; color: #222e35; background: #eef3f4; color-scheme: light; }
+body { margin: 0; }
+main { max-width: 66rem; margin: auto; padding: clamp(1rem, 4vw, 2.5rem); }
+header { padding-bottom: 1.1rem; border-bottom: 1px solid #b9cbd0; }
+header p { margin: .4rem 0 0; color: #435b66; }
+h1 { margin: .5rem 0 0; font-size: clamp(1.9rem, 6vw, 3.2rem); letter-spacing: -.035em; }
+h2 { margin: 0 0 .65rem; font-size: 1.18rem; }
+a { color: #1b5671; text-underline-offset: .22em; }
+.panel { padding: 1rem 1.12rem; background: white; border: 1px solid #bfcfd3; border-radius: .6rem; margin: .85rem 0; }
+canvas { display: block; width: 100%; height: clamp(13rem, 36vw, 21rem); border-radius: .4rem; background: #122730; cursor: crosshair; }
+fieldset { padding: 0; border: 0; margin: 0; min-width: 0; }
+.inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.4rem), 1fr)); gap: .6rem; }
+label { display: grid; gap: .27rem; font-size: .875rem; font-weight: 650; min-width: 0; }
+input, select, button { font: inherit; }
+input, select { width: 100%; min-width: 0; }
+input, select, button { padding: .43rem .55rem; min-height: 2.42rem; border: 1px solid #7e9aa4; border-radius: .35rem; background: white; color: #213d47; }
+button { background: #235868; border-color: #235868; color: white; font-weight: 635; cursor: pointer; }
+button.secondary { background: #e7eff0; color: #244c56; }
+button:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 3px solid #ad6729; outline-offset: 3px; }
+.hint { color: #49606b; font-size: .875rem; margin: .6rem 0 .25rem; }
+.actions { display: flex; gap: .52rem; flex-wrap: wrap; margin-top: .75rem; }
+[role=status] { margin: .65rem 0 0; overflow-wrap: anywhere; }
+[data-error="true"] { color: #8d3028; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; text-align: left; }
+td, th { padding: .44rem .3rem; border-bottom: 1px solid #cdd8dc; }
+td { font-variant-numeric: tabular-nums; }
+#compare { margin: .65rem 0 .1rem; font-weight: 650; }
+footer { padding-top: .2rem; }

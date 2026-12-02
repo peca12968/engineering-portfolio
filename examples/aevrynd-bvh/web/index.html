@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>網格射線查詢 · Aevrynd</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./workbench.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="https://peca-github-demo.peca12968.chatgpt.site/">返回作品集</a>
+      <h1>Aevrynd 網格射線查詢</h1>
+      <p>對兩塊共用網格的地形投射射線，比較索引查詢與逐三角形掃描。</p>
+    </header>
+    <section class="panel" aria-labelledby="scene-heading">
+      <h2 id="scene-heading">地形俯視圖</h2>
+      <canvas id="scene" role="img" aria-label="兩塊地形、射線起點與命中位置。可用下方座標欄位設定射線。"></canvas>
+      <p class="hint">點選圖面可移動射線起點。第二個地形套用旋轉與非等比縮放。</p>
+    </section>
+    <form class="panel" id="query">
+      <h2>查詢條件</h2>
+      <fieldset id="fields" disabled>
+        <div class="inputs">
+          <label>地形格數 <select id="cells"><option>16</option><option>32</option><option selected>64</option><option>128</option></select></label>
+          <label>起點 X <input id="x" type="number" value="20" min="-500" max="500" step="any" required></label>
+          <label>高度 Y <input id="y" type="number" value="10" min="-500" max="500" step="any" required></label>
+          <label>起點 Z <input id="z" type="number" value="20" min="-500" max="500" step="any" required></label>
+          <label>方向 X <input id="dx" type="number" min="-3" max="3" step="any" value="0" required></label>
+          <label>方向 Z <input id="dz" type="number" min="-3" max="3" step="any" value="0" required></label>
+          <label>最大距離 <input id="limit" type="number" min="0" max="500" step="any" value="50" required></label>
+        </div>
+        <p class="hint">方向 Y 固定往下。方向 X 或 Z 可讓射線傾斜。</p>
+        <div class="actions">
+          <button>投射射線</button>
+          <button id="second" class="secondary" type="button">瞄準第二個地形</button>
+          <button id="clear" class="secondary" type="button">清除網格索引</button>
+        </div>
+      </fieldset>
+      <p id="status" role="status">正在載入 C++ WebAssembly…</p>
+    </form>
+    <section class="panel" aria-labelledby="result-heading">
+      <h2 id="result-heading">上次查詢</h2>
+      <p id="hit"></p>
+      <table>
+        <thead><tr><th scope="col">查詢方式</th><th scope="col">三角形檢查數</th><th scope="col">BVH 節點</th></tr></thead>
+        <tbody><tr><th scope="row">BVH 索引</th><td id="candidates">—</td><td id="nodes">—</td></tr>
+          <tr><th scope="row">逐三角形掃描</th><td id="scan">—</td><td>—</td></tr></tbody>
+      </table>
+      <p id="cache" class="hint"></p>
+      <p id="compare"></p>
+    </section>
+    <footer><a href="https://github.com/peca12968/engineering-portfolio/tree/main/examples/aevrynd-bvh">C++ 原始碼、重跑方式與驗證</a></footer>
+  </main>
+</body>
+</html>
