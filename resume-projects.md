@@ -16,7 +16,7 @@
 
 ### 服務觀測與執行可靠性
 
-以 React 與 TypeScript 匯入路由級統計，將分項加總到同一 UTC 區間的整體 SLO。以 BigInt 精確核對路由超額、餘額與整體淨差額，並用 Playwright 驗證缺日、零流量、錯誤檔案及舊格式相容。另支援由輪替日誌重算可用率與雙區間消耗比較。[實作與重跑](https://github.com/peca12968/slo-window/blob/5941558af3c98fc4934d251eb37f9b711e537c3a/README.md) · [CI](https://github.com/peca12968/slo-window/actions/runs/45362462438)
+以 React 與 TypeScript 匯入路由級統計，將分項加總到同一 UTC 區間的整體 SLO。以 BigInt 精確核對路由超額、餘額與整體淨差額，並用 Playwright 驗證缺日、零流量、錯誤檔案及舊格式相容。另支援由輪替日誌重算可用率與雙區間消耗比較。 可在手機瀏覽器匯入自訂 CSV，並匯出保留缺日、零流量及精確預算差額的 JSON 報表。[實作與重跑](https://github.com/peca12968/slo-window/blob/146a5c1848fd365f753e1f7a303f5f06c3a8fc64/README.md) · [CI](https://github.com/peca12968/slo-window/actions/runs/46934303941) · [私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/slo/)
 
 ### 資料回溯與品質查核
 
