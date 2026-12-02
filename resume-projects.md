@@ -12,7 +12,7 @@
 
 ### 工程發布與測試工具
 
-以 Node.js 與 Git 規劃受影響的測試與所需的上游建置，為只需建置的專案列出使用其產物的下游。用 64 張相依圖及 1,024 組變更情境核對範圍與順序，並以實際分支推送驗證固定讀取提交內的相依清單。[實作與重跑](https://github.com/peca12968/ci-impact-planner/blob/30059a3b31d99df205e75a7da623a7207a77fa8f/README.md) · [CI](https://github.com/peca12968/ci-impact-planner/actions/runs/45365392953)
+以 Node.js 與 Git 規劃受影響的測試與所需的上游建置，為只需建置的專案列出使用其產物的下游。用 64 張相依圖及 1,024 組變更情境核對範圍與順序，並以實際分支推送驗證固定讀取提交內的相依清單。完工回報綁定計畫指紋與 Git 比較資訊，可攔下漏跑、失敗及過早啟動，並用兩個實際提交驗證同測試範圍的舊回報會被拒絕。[實作與重跑](https://github.com/peca12968/ci-impact-planner/blob/0c6dca6f7b1e1b0e6ff301e0c6f695e764effa9d/README.md) · [CI](https://github.com/peca12968/ci-impact-planner/actions/runs/46929529740)
 
 ### 服務觀測與執行可靠性
 
