@@ -8,7 +8,7 @@
 
 ### 交班與排班工作台
 
-用 JavaScript 接續三方合併，依原稿行位和三方段落文字辨識仍適用的選擇。用 Chromium 與 Firefox 驗證重新整理、第三位值班者競爭寫入，以及取消預覽和手動修改。儲存透過 HTTP ETag 核對版本，並以 SQLite 版本歷史驗證寫入結果。另支援定位歷史引文與跨時區排班。[實作與重跑](https://github.com/peca12968/handoff-desk/blob/49ec7d9eaac73e671ae7511059f0738f41a95b30/README.md) · [CI](https://github.com/peca12968/handoff-desk/actions/runs/45376782663)
+用 JavaScript 接續三方合併，依原稿行位和三方段落文字辨識仍適用的選擇。用 Chromium 與 Firefox 驗證重新整理、第三位值班者競爭寫入，以及取消預覽和手動修改。儲存透過 HTTP ETag 核對版本，並以 SQLite 版本歷史驗證寫入結果。另支援定位歷史引文與跨時區排班。 私人網頁版在 D1 以單筆 SQL 核對 ETag 和更新最新版本。[實作與重跑](https://github.com/peca12968/handoff-desk/blob/bd363a0cfd23f751d3d76b74034a3f3d3e8b458f/README.md) · [CI](https://github.com/peca12968/handoff-desk/actions/runs/46935005588) · [私人線上試用](https://peca-github-demo.peca12968.chatgpt.site/handoff/)
 
 ### 工程發布與測試工具
 
