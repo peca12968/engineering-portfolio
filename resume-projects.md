@@ -16,7 +16,7 @@ Stockroom 到期交班可查即將到期與已回收的保留，透過 SQLite �
 
 ### 交班與排班工作台
 
-用 JavaScript 接續三方合併，依原稿行位和三方段落文字辨識仍適用的選擇。用 Chromium 與 Firefox 驗證重新整理、第三位值班者競爭寫入，以及取消預覽和手動修改。儲存透過 HTTP ETag 核對版本，並以 SQLite 版本歷史驗證寫入結果。另支援定位歷史引文與跨時區排班。 私人網頁版在 D1 以單筆 SQL 核對 ETag 和更新最新版本。[實作與重跑](https://github.com/peca12968/handoff-desk/blob/b5ce990f1d0a045b6389f4fb248181336d32f521/README.md) · [CI](https://github.com/peca12968/handoff-desk/actions/runs/46935427796) · [私人線上試用](https://peca-github-demo.peca12968.chatgpt.site/handoff/)
+用 JavaScript 接續三方合併，依原稿行位和三方段落文字辨識仍適用的選擇。用 Chromium 與 Firefox 驗證重新整理、第三位值班者競爭寫入，以及取消預覽和手動修改。儲存透過 HTTP ETag 核對版本，並以 SQLite 版本歷史驗證寫入結果。另支援定位歷史引文與跨時區排班。 私人網頁版在 D1 以單筆 SQL 核對 ETag 和更新最新版本。歷史工作台可比較任意兩版，保留固定對照並列出兩側變更行號。並行寫入、跨頁選取和兩種瀏覽器都有測試。[實作與重跑](https://github.com/peca12968/handoff-desk/blob/bab268f95df67ecc411a4a855ecd722e197938ee/README.md) · [CI](https://github.com/peca12968/handoff-desk/actions/runs/46996491772) · [私人線上試用](https://peca-github-demo.peca12968.chatgpt.site/handoff/)
 
 ### 工程發布與測試工具
 
