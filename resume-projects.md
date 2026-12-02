@@ -28,6 +28,8 @@
 
 以 SQLite FTS5 檢索中英文手冊，保留 BM25 排名及原始引用，以索引留存的 SHA-256 確認改名後的唯一來源。用端對端測試核對重複檔案、目錄範圍、舊索引與失敗掃描。另以評估關卡核對 TF-IDF 工單模型的新增誤派及人工覆核量。[實作與重跑](https://github.com/peca12968/handbook-search/blob/27b1a7f82bea956b6896ba760e8470765bce2ddd/README.md) · [CI](https://github.com/peca12968/handbook-search/actions/runs/45366913430)
 
+把 SQLite FTS5 編譯成 WebAssembly，在瀏覽器索引使用者選取的 Markdown。以 16 組關鍵字與路徑條件，比對 Python CLI 的排名、原文及行號；另外驗證匯入與搜尋期間沒有網路請求。[私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/handbook-search/)
+
 ### 轉乘規劃與離線地圖
 
 以 Python 共用班表掃描，比較多個上下車站與首尾步行的跨午夜門到門行程。把旅客預留的緩衝加到每次轉乘，並納入定向通道、延誤與無階梯條件。用 120 份合成班表窮舉核對兩個查詢方向與不同緩衝，並驗證多一秒就錯過到站期限的案例。下車後重規劃將目前月台接到第一段步行，沿用定向、無階梯與服務異動，並驗證晚一秒後改搭接駁車或已無可行班次。[實作與重跑](https://github.com/peca12968/transfer-clock/blob/fc6235245399d9133029542c9ba3f2330a05bca0/README.md) · [CI](https://github.com/peca12968/transfer-clock/actions/runs/46932724704)
