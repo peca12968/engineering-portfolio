@@ -34,6 +34,8 @@
 
 以 Python 共用班表掃描，比較多個上下車站與首尾步行的跨午夜門到門行程。把旅客預留的緩衝加到每次轉乘，並納入定向通道、延誤與無階梯條件。用 120 份合成班表窮舉核對兩個查詢方向與不同緩衝，並驗證多一秒就錯過到站期限的案例。下車後重規劃將目前月台接到第一段步行，沿用定向、無階梯與服務異動，並驗證晚一秒後改搭接駁車或已無可行班次。[實作與重跑](https://github.com/peca12968/transfer-clock/blob/fc6235245399d9133029542c9ba3f2330a05bca0/README.md) · [CI](https://github.com/peca12968/transfer-clock/actions/runs/46932724704)
 
+原本的 Python 查詢由 WebAssembly 在瀏覽器執行。可匯入單日班表與異動、查抵達期限或下車後接續班次，並下載 JSON。30 組跨午夜、延誤、跨月台及無階梯查詢與原生 CLI 逐筆比對一致。[私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/transfer-clock/)
+
 ### 媒體處理與檔案交付
 
 以 C# 剪輯 16/24 位元 PCM，再以 Python 從已驗收的 ZIP 串流複製 13,200 幀，重算 WebVTT 字幕時碼並保留其版面設定。逐位元組核對輸出、驗證 SHA-256，並測試兩個程序競爭同一交付檔名。另支援雙重校驗分片的區間還原。 在瀏覽器處理自訂 WAV、拼接並淡化，逐位元組核對與 C# 產出的 WAV 及報表。[實作與重跑](https://github.com/peca12968/take-splice/blob/88ca389189210053ff163f5be15332b2df9da936/README.md) · [CI](https://github.com/peca12968/take-splice/actions/runs/46940540799) · [私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/take-splice/)

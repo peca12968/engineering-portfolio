@@ -14,6 +14,7 @@
 - **前端工程**　用兩個瀏覽器分頁重現交班衝突，檢查合併後的鍵盤焦點和儲存結果。[交班紀錄與衝突合併](https://github.com/peca12968/handoff-desk)
 - **瀏覽器端影像處理**　選三張商品圖，預覽裁切和浮水印，再下載含成品及 UTF-8 CSV 清單的 ZIP。Canvas 轉檔與封裝在瀏覽器完成。[商品圖工作台線上試用](https://peca-digital-tools-12968.peca12968.chatgpt.site/studio/)
 - **全文檢索與 WebAssembly**　選取 Markdown 檔案或資料夾，以 SQLite FTS5 搜尋中英文手冊，核對原文及行號。[手冊全文檢索線上試用](https://peca-app-demos.peca12968.chatgpt.site/handbook-search/)
+- **時刻表查詢**　匯入跨午夜班表與異動，在瀏覽器執行原本的 Python 查詢，比較抵達期限與轉乘餘裕。[轉乘規劃線上試用](https://peca-app-demos.peca12968.chatgpt.site/transfer-clock/)
 - **資料與實驗工程**　從同一份曝光紀錄逐人核對版本並檢查分流比例。[功能分流與曝光稽核](https://github.com/peca12968/ci-impact-planner/tree/main/modules/rollout-lab)
 - **平台與可靠性工程**　在持續寫入的庫存服務取得 SQLite 備份，用實際還原核對已提交的狀態。[庫存復原演練](https://github.com/peca12968/hey-table/tree/main/modules/sqlite-recovery-drill)
 
