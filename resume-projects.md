@@ -20,7 +20,7 @@
 
 ### 資料回溯與品質查核
 
-以 DuckDB 雙時間查詢比較 SKU 的價格生效區間，追查特價改期、歧義消解與同價換版，並以獨立重播核對 540 個微秒級時點在兩個截止點的價格與來源。固定舊訂單範圍的比較明細也可匯出為 Parquet。完整歷程驗證未改變單價的登錄版本，能在舊價格撤回時成為採用來源。[實作與重跑](https://github.com/peca12968/price-as-of/blob/0e999f7a34471582931d90a972fbe6d2786c3b50/README.md) · [CI](https://github.com/peca12968/price-as-of/actions/runs/46913195292)
+以 DuckDB 雙時間查詢比較 SKU 的價格生效區間，追查特價改期、歧義消解與同價換版，並以獨立重播核對 540 個微秒級時點在兩個截止點的價格與來源。固定舊訂單範圍的比較明細也可匯出為 Parquet。完整歷程驗證未改變單價的登錄版本，能在舊價格撤回時成為採用來源。DuckDB 在同一查詢巡檢多個 SKU，逐微秒核對缺價與歧義區間、保留候選來源，並重現 Windows exFAT 同名並行匯出防覆寫。[實作與重跑](https://github.com/peca12968/price-as-of/blob/080eee8585fc43cd0c96e269de0a92fb0adee154/README.md) · [CI](https://github.com/peca12968/price-as-of/actions/runs/46927806889)
 
 ### 知識檢索與工單派送
 
