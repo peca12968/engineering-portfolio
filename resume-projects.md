@@ -28,7 +28,7 @@
 
 ### 轉乘規劃與離線地圖
 
-以 Python 共用班表掃描，比較多個上下車站與首尾步行的跨午夜門到門行程。把旅客預留的緩衝加到每次轉乘，並納入定向通道、延誤與無階梯條件。用 120 份合成班表窮舉核對兩個查詢方向與不同緩衝，並驗證多一秒就錯過到站期限的案例。[實作與重跑](https://github.com/peca12968/transfer-clock/blob/47e420edf4391891a6e45b900009aa4b398509a1/README.md) · [CI](https://github.com/peca12968/transfer-clock/actions/runs/45373876038)
+以 Python 共用班表掃描，比較多個上下車站與首尾步行的跨午夜門到門行程。把旅客預留的緩衝加到每次轉乘，並納入定向通道、延誤與無階梯條件。用 120 份合成班表窮舉核對兩個查詢方向與不同緩衝，並驗證多一秒就錯過到站期限的案例。下車後重規劃將目前月台接到第一段步行，沿用定向、無階梯與服務異動，並驗證晚一秒後改搭接駁車或已無可行班次。[實作與重跑](https://github.com/peca12968/transfer-clock/blob/fc6235245399d9133029542c9ba3f2330a05bca0/README.md) · [CI](https://github.com/peca12968/transfer-clock/actions/runs/46932724704)
 
 ### 媒體處理與檔案交付
 
