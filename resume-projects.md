@@ -20,7 +20,7 @@
 
 ### 資料回溯與品質查核
 
-以 DuckDB 雙時間查詢比較 SKU 的價格生效區間，追查特價改期、歧義消解與同價換版，並以獨立重播核對 540 個微秒級時點在兩個截止點的價格與來源。固定舊訂單範圍的比較明細也可匯出為 Parquet。完整歷程驗證未改變單價的登錄版本，能在舊價格撤回時成為採用來源。DuckDB 在同一查詢巡檢多個 SKU，逐微秒核對缺價與歧義區間、保留候選來源，並重現 Windows exFAT 同名並行匯出防覆寫。[實作與重跑](https://github.com/peca12968/price-as-of/blob/080eee8585fc43cd0c96e269de0a92fb0adee154/README.md) · [CI](https://github.com/peca12968/price-as-of/actions/runs/46927806889)
+以 DuckDB 雙時間查詢比較 SKU 的價格生效區間，追查特價改期、歧義消解與同價換版，並以獨立重播核對 540 個微秒級時點在兩個截止點的價格與來源。固定舊訂單範圍的比較明細也可匯出為 Parquet。完整歷程驗證未改變單價的登錄版本，能在舊價格撤回時成為採用來源。DuckDB 在同一查詢巡檢多個 SKU，逐微秒核對缺價與歧義區間、保留候選來源，並重現 Windows exFAT 同名並行匯出防覆寫。[實作與重跑](https://github.com/peca12968/price-as-of/blob/0600925738b96d9230ec6ac14bacc9bbbd10b6fb/README.md) · [CI](https://github.com/peca12968/price-as-of/actions/runs/46946591348)
 網頁版可載入自訂 CSV，逐微秒查核價格覆蓋並比較修訂差異。五份 DuckDB 範例與一份自訂 CSV 已逐項比對，手機可下載相同結果。[私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/price-as-of/)
 
 
