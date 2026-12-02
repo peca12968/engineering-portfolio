@@ -26,7 +26,7 @@
 
 ### 知識檢索與工單派送
 
-以 SQLite FTS5 檢索中英文手冊，保留 BM25 排名及原始引用，以索引留存的 SHA-256 確認改名後的唯一來源。用端對端測試核對重複檔案、目錄範圍、舊索引與失敗掃描。另以評估關卡核對 TF-IDF 工單模型的新增誤派及人工覆核量。[實作與重跑](https://github.com/peca12968/handbook-search/blob/27b1a7f82bea956b6896ba760e8470765bce2ddd/README.md) · [CI](https://github.com/peca12968/handbook-search/actions/runs/45366913430)
+以 SQLite FTS5 檢索中英文手冊，保留 BM25 排名及原始引用，以索引留存的 SHA-256 確認改名後的唯一來源。用端對端測試核對重複檔案、目錄範圍、舊索引與失敗掃描。另以評估關卡核對 TF-IDF 工單模型的新增誤派及人工覆核量。[實作與重跑](https://github.com/peca12968/handbook-search/blob/be35e005a1e1faf64a4ff4fb4f1d05cfee95db8b/README.md) · [CI](https://github.com/peca12968/handbook-search/actions/runs/46948019913)
 
 把 SQLite FTS5 編譯成 WebAssembly，在瀏覽器索引使用者選取的 Markdown。以 16 組關鍵字與路徑條件，比對 Python CLI 的排名、原文及行號；另外驗證匯入與搜尋期間沒有網路請求。[私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/handbook-search/)
 
@@ -43,3 +43,5 @@
 ### 離線文件轉 HTML
 
 以 Python、PDFium 和 OpenCV 實作離線文件轉換，讓桌面與命令列可指定頁碼及範圍。圖片版和結構化 HTML 共用選頁邏輯，保留來源頁碼與 OCR 診斷。以 Playwright 核對輸出的搜尋結果及列印頁數。[實作與重跑](https://github.com/peca12968/document-to-html/blob/c006ecbf49b8aaa28715ac200037eacb5a04fb7d/README.md) · [CI](https://github.com/peca12968/document-to-html/actions/runs/45355375138)
+
+網頁可選取本機 PDF，輸出指定原始頁碼、旋轉頁面和可選取的透明文字層，下載後可離線開啟及列印。Windows 桌面版可直接在 exFAT 匯出，並保護轉換期間其他程式建立的同名檔案。[私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/document-to-html/)
