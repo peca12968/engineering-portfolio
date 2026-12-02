@@ -50,7 +50,7 @@ Stockroom 到期交班可查即將到期與已回收的保留，透過 SQLite �
 
 ### 媒體處理與檔案交付
 
-以 C# 剪輯 16/24 位元 PCM，再以 Python 從已驗收的 ZIP 串流複製 13,200 幀，重算 WebVTT 字幕時碼並保留其版面設定。逐位元組核對輸出、驗證 SHA-256，並測試兩個程序競爭同一交付檔名。另支援雙重校驗分片的區間還原。 在瀏覽器處理自訂 WAV、拼接並淡化，逐位元組核對與 C# 產出的 WAV 及報表。[實作與重跑](https://github.com/peca12968/take-splice/blob/88ca389189210053ff163f5be15332b2df9da936/README.md) · [CI](https://github.com/peca12968/take-splice/actions/runs/46940540799) · [私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/take-splice/)
+以 C# 剪輯 16/24 位元 PCM，再以 Python 從已驗收的 ZIP 串流複製 13,200 幀，重算 WebVTT 字幕時碼並保留其版面設定。逐位元組核對輸出、驗證 SHA-256，並測試兩個程序競爭同一交付檔名。另支援雙重校驗分片的區間還原。 在瀏覽器處理自訂 WAV、拼接並淡化，逐位元組核對與 C# 產出的 WAV 及報表。瀏覽器直接讀取成品接點前後的 PCM，可按聲道核對取樣差並下載片段。測試逐位元組驗證接點片段與成品一致。[實作與重跑](https://github.com/peca12968/take-splice/blob/210cbaf55885bfb95b43138ddaa88af188b1133c/README.md) · [CI](https://github.com/peca12968/take-splice/actions/runs/46990863565) · [私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/take-splice/)
 
 ### 離線文件轉 HTML
 
