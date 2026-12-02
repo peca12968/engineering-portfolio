@@ -12,3 +12,11 @@ jobs:
       - run: python3 verify.py
         env:
           GH_TOKEN: ${{ github.token }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm --prefix examples/evidence-audit ci --ignore-scripts
+      - run: npm --prefix examples/evidence-audit run build -- "$GITHUB_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: npm --prefix examples/evidence-audit test

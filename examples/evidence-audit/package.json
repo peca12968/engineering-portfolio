@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-evidence-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test engine.test.mjs"
+  },
+  "dependencies": {
+    "pyodide": "314.0.8"
+  }
+}

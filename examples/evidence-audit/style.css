@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+:root { font-family: system-ui,"Microsoft JhengHei",sans-serif; color: #253640; background: #f1f5f7; color-scheme: light; }
+body { margin: 0; }
+main { max-width: 64rem; margin: auto; padding: clamp(1rem, 4vw, 2.55rem); }
+header { padding-bottom: 1.1rem; border-bottom: 1px solid #b9cbd3; }
+h1 { margin: .5rem 0 .25rem; font-size: clamp(2rem, 6vw, 3.25rem); letter-spacing: -.035em; }
+h2 { font-size: 1.17rem; margin: 0 0 .6rem; }
+header p { color: #435e6c; margin: 0; }
+a { color: #205875; text-underline-offset: .2em; }
+.panel, .project { background: white; border: 1px solid #c2d3db; border-radius: .6rem; padding: .9rem 1.05rem; margin: .85rem 0; }
+fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; margin-top: .65rem; }
+label { display: grid; gap: .3rem; min-width: 0; font-weight: 650; font-size: .88rem; }
+input, button { font: inherit; }
+input { width: min(100%, 15rem); }
+button { border: 1px solid #275771; background: #275771; color: white; border-radius: .36rem; padding: .47rem .67rem; min-height: 2.44rem; font-weight: 650; cursor: pointer; }
+button.secondary { background: #e7eff4; color: #28536a; }
+button:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 3px solid #a05e22; outline-offset: 3px; }
+summary { color: #225b78; cursor: pointer; }
+.hint, [role=status] { margin: .5rem 0 .15rem; overflow-wrap: anywhere; }
+.hint { font-size: .87rem; color: #49616d; }
+[role=status] { font-weight: 630; }
+[role=status]:empty { display: none; }
+[data-error="true"] { color: #8b342a; }
+.result-head { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.result-head h2 { margin: 0; }
+#projects { list-style: none; padding: 0; margin: 0; }
+.project summary { display: flex; flex-wrap: wrap; align-items: center; gap: .28rem .6rem; justify-content: space-between; font-weight: 650; overflow-wrap: anywhere; }
+.project summary span + span { color: #2e675a; font-size: .86rem; }
+.project summary span[data-error="true"] { color: #8b342a; }
+.project ul { padding-left: 1.18rem; margin: .6rem 0 .35rem; }
+.project li, .project p { overflow-wrap: anywhere; }
+footer { margin-top: .85rem; }

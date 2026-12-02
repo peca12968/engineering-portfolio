@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>履歷證據查證 · PECA</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./workbench.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="https://peca-github-demo.peca12968.chatgpt.site/">返回作品集</a>
+      <h1>履歷證據查證</h1>
+      <p>核對履歷連結、GitHub CI 提交，以及同一提交內的實作與測試檔。</p>
+    </header>
+    <section class="panel" aria-labelledby="files-heading">
+      <h2 id="files-heading">查證文件</h2>
+      <fieldset id="controls" disabled>
+        <details>
+          <summary>選擇自己的 Markdown</summary>
+          <div class="actions">
+            <label>作品集 README <input id="readme" type="file" accept=".md,.markdown,text/markdown"></label>
+            <label>履歷專案摘錄 <input id="resume" type="file" accept=".md,.markdown,text/markdown"></label>
+            <button id="reset" class="secondary" type="button">使用站內文件</button>
+          </div>
+          <p class="hint">兩份文件都需選取，每份最多 512 KiB。使用相同的作品集表頭和提交連結。</p>
+        </details>
+        <p id="source" class="hint"></p>
+        <div class="actions">
+          <button id="snapshot" type="button">用已擷取的資料查證</button>
+          <button id="github" class="secondary" type="button">向 GitHub 重新查證</button>
+        </div>
+      </fieldset>
+      <p class="hint">Markdown 在此頁解析。重新查證時，僅向 GitHub 查詢文件中引用的公開 CI 與提交檔案樹。</p>
+      <p id="status" role="status">正在啟動 Python WebAssembly…</p>
+    </section>
+    <section aria-labelledby="results-heading">
+      <div class="result-head">
+        <h2 id="results-heading">作品查證結果</h2>
+        <button id="download" type="button" disabled>下載 JSON 報告</button>
+      </div>
+      <p id="summary" role="status"></p>
+      <ol id="projects"></ol>
+    </section>
+    <footer><a href="https://github.com/peca12968/engineering-portfolio/tree/main/examples/evidence-audit">驗證器原始碼與重跑方式</a></footer>
+  </main>
+</body>
+</html>

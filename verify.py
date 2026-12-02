@@ -9,9 +9,9 @@ import time
 from urllib.parse import unquote
 
 BASE = r"https://github\.com/peca12968/"
-REPO = re.compile(BASE + r"([a-z0-9-]+)\)")
-BLOB = re.compile(BASE + r"([a-z0-9-]+)/blob/([a-f0-9]{40})/([^\s)]+)\)")
-RUN = re.compile(BASE + r"([a-z0-9-]+)/actions/runs/(\d+)\)")
+REPO = re.compile(BASE + r"([A-Za-z0-9_.-]+)\)")
+BLOB = re.compile(BASE + r"([A-Za-z0-9_.-]+)/blob/([a-f0-9]{40})/([^\s)]+)\)")
+RUN = re.compile(BASE + r"([A-Za-z0-9_.-]+)/actions/runs/([1-9][0-9]{0,19})\)")
 
 
 def api(path):
@@ -25,18 +25,26 @@ def api(path):
         time.sleep(2 ** attempt)
 
 
+def file_links(text):
+    return [(repo.casefold(), rev, path) for repo, rev, path in BLOB.findall(text)]
+
+
+def run_links(text):
+    return [(repo.casefold(), run) for repo, run in RUN.findall(text)]
+
+
 def verify_highlights(text, rows):
     sections = re.split(r"^### ", text, flags=re.M)[1:]
     if not sections:
         raise ValueError("Missing resume project sections")
     for section in sections:
-        files, runs = BLOB.findall(section), RUN.findall(section)
+        files, runs = file_links(section), run_links(section)
         if not files or not runs:
             raise ValueError(f"Missing resume evidence: {section.splitlines()[0]}")
         for file in files:
-            if not any(file in BLOB.findall(row) and set(runs).intersection(RUN.findall(row)) for row in rows):
+            if not any(file in file_links(row) and set(runs).intersection(run_links(row)) for row in rows):
                 raise ValueError(f"Resume evidence must match its verified portfolio row: {file}")
-        if any(not any(run in RUN.findall(row) and set(files).intersection(BLOB.findall(row)) for row in rows)
+        if any(not any(run in run_links(row) and set(files).intersection(file_links(row)) for row in rows)
                for run in runs):
             raise ValueError("Resume CI link has no matching evidence")
 
@@ -71,20 +79,31 @@ def file_presence(prefix, sha, paths, lookup):
     return [find(path) for path in paths]
 
 
-def verify(row, lookup=api):
+def parse_evidence(row):
     names, files, runs = REPO.findall(row), BLOB.findall(row), RUN.findall(row)
     if len(names) != 1 or len(files) != 2 or len(runs) != 1:
         raise ValueError(f"Expected a project, two files and a CI run: {row}")
     repo = names[0]
-    if runs[0][0] != repo or any(owner != repo for owner, _, _ in files):
+    name = repo.casefold()
+    if repo in {".", ".."} or runs[0][0].casefold() != name or any(owner.casefold() != name for owner, _, _ in files):
         raise ValueError(f"{repo}: evidence must belong to the same project")
     evidence = [
         {"sha": rev, "path": unquote(path), "exists": None} for _, rev, path in files
     ]
+    for file in evidence:
+        path = file["path"]
+        if any(ord(char) < 32 or char == "\\" for char in path) or any(
+            part in {"", ".", ".."} for part in path.split("/")
+        ):
+            raise ValueError(f"{repo}: expected a relative evidence file path")
     if len({file["path"] for file in evidence}) != 2:
         raise ValueError(f"{repo}: implementation and test links must point to distinct files")
+    return repo, runs[0][1], evidence
+
+
+def verify(row, lookup=api):
+    repo, run_id, evidence = parse_evidence(row)
     prefix = f"repos/peca12968/{repo}"
-    run_id = runs[0][1]
     run = lookup(f"{prefix}/actions/runs/{run_id}")
     ci = {"id": run_id, "sha": run["head_sha"], "status": run["status"], "conclusion": run["conclusion"]}
     issues = []
@@ -105,7 +124,7 @@ def verify(row, lookup=api):
     return {"repository": repo, "ci": ci, "files": evidence, "issues": issues}
 
 
-def report(text, highlights, lookup=api):
+def portfolio_rows(text, highlights):
     header = "| 作品 | 使用技術 | 可重現的情境 | 驗證 |"
     _, marker, body = text.partition(header)
     if not marker:
@@ -120,14 +139,18 @@ def report(text, highlights, lookup=api):
     names = [REPO.findall(row) for row in rows]
     if any(len(links) != 1 for links in names):
         raise ValueError("Each portfolio row must link to exactly one project")
-    projects = {links[0] for links in names}
+    projects = {links[0].casefold() for links in names}
     if len(projects) != len(rows):
         raise ValueError("Duplicate project row")
-    unlisted = set(REPO.findall(text)) - set(projects)
+    unlisted = {name.casefold() for name in REPO.findall(text)} - projects
     if unlisted:
         raise ValueError(f"Project links without a verified portfolio row: {sorted(unlisted)}")
     verify_highlights(highlights, rows)
-    entries = [verify(row, lookup) for row in rows]
+    return rows
+
+
+def report(text, highlights, lookup=api):
+    entries = [verify(row, lookup) for row in portfolio_rows(text, highlights)]
     return {"format": "peca12968.portfolio-evidence.v1", "ok": all(not entry["issues"] for entry in entries),
             "projects": entries}
 

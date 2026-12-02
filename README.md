@@ -1,6 +1,6 @@
 # peca12968｜軟體工程作品集
 
-目前收錄 **9** 個可從原始碼重跑的工程作品。每個專案附繁中說明，下面的完整清單連到通過 CI 的實作與測試版本。
+目前收錄 **10** 個可從原始碼重跑的工程作品。每個專案附繁中說明，下面的完整清單連到通過 CI 的實作與測試版本。
 
 需要操作範例時，可從 [GitHub Demo 工作台](https://peca-github-demo.peca12968.chatgpt.site/#projects) 依專案開啟線上試玩。總站為私人預覽，收錄操作演練、可重跑結果與已部署的網頁程式。
 
@@ -33,8 +33,11 @@
 | [服務觀測與執行可靠性](https://github.com/peca12968/slo-window) | React、TypeScript、.NET、OpenTelemetry、JFR、Go、PostgreSQL | 按路由拆解錯誤預算，以 BigInt 核對超額、餘額與整體差額。另可在相同 UTC 截止日比較 2 天與 7 天的消耗，保留缺日與零流量狀態。 可在瀏覽器匯入 CSV 並下載同一份含逐日觀測及路由差額的 JSON 報表。 | [實作](https://github.com/peca12968/slo-window/blob/146a5c1848fd365f753e1f7a303f5f06c3a8fc64/README.md) · [測試](https://github.com/peca12968/slo-window/blob/146a5c1848fd365f753e1f7a303f5f06c3a8fc64/browser-tests/dashboard.spec.ts) · [CI](https://github.com/peca12968/slo-window/actions/runs/46934303941) |
 | [工程發布與測試工具](https://github.com/peca12968/ci-impact-planner) | Git、Node.js、Python、JUnit XML、OpenAPI、Playwright、ICU、Go | 從 Git 變更選出下游測試，再按相依順序列出所需建置。只改網頁時，範例建置 4 個專案，並執行 2 個專案的測試。完工回報綁定計畫指紋與 Git 比較資訊，可攔下漏跑、失敗及過早啟動，並用兩個實際提交驗證同測試範圍的舊回報會被拒絕。 網頁版可用自訂相依與變更路徑計算計畫，並用相同的指紋核對回報。 | [實作](https://github.com/peca12968/ci-impact-planner/blob/6ba57e17a4e0184442b7e2a51c9642a7d4e0b6aa/README.md) · [測試](https://github.com/peca12968/ci-impact-planner/blob/6ba57e17a4e0184442b7e2a51c9642a7d4e0b6aa/test/run-check.test.js) · [CI](https://github.com/peca12968/ci-impact-planner/actions/runs/46937342502) |
 | [離線文件轉 HTML](https://github.com/peca12968/document-to-html) | Python、PDFium、Pillow、OpenCV、HTML、Playwright | 桌面與命令列可指定來源頁碼，輸出可搜尋的圖片版或結構化 HTML。保留來源頁碼與 OCR 提醒，並在真實瀏覽器驗證只列印選取頁面。 | [實作](https://github.com/peca12968/document-to-html/blob/9734cc02e0f75742b77cb8aaa2da91bbf3d60a30/README.md) · [測試](https://github.com/peca12968/document-to-html/blob/9734cc02e0f75742b77cb8aaa2da91bbf3d60a30/tests/test_page_selection.py) · [CI](https://github.com/peca12968/document-to-html/actions/runs/46952327596) |
+| [聲譯 VoiceTranslator](https://github.com/peca12968/VoiceTranslator) | C#、.NET WebAssembly、Unicode、Web Speech API | 在瀏覽器執行六語詞庫、句型變數和禮貌模式。核對 36 組語言方向、全形字元及依語氣套用本機譯文修正。 | [實作](https://github.com/peca12968/VoiceTranslator/blob/2fd810c13cc9a8aaa37d3122b04b619b338fe954/web-demo/README.md) · [測試](https://github.com/peca12968/VoiceTranslator/blob/2fd810c13cc9a8aaa37d3122b04b619b338fe954/web-demo/check.mjs) · [CI](https://github.com/peca12968/VoiceTranslator/actions/runs/46961852212) |
 
 ## 履歷連結稽核
+
+可在瀏覽器執行相同驗證器，用站內擷取的資料或 GitHub 即時查證，並匯出 JSON。[開啟私人履歷證據查證](https://peca-app-demos.peca12968.chatgpt.site/evidence-audit/) · [操作與重跑](examples/evidence-audit/README.md)
 
 在本機登入 GitHub CLI 後執行 `python verify.py`。想把各項結果交給別的工具處理，可執行 `python verify.py --json`。報告列出每個專案的 CI 執行編號、CI 實際測試的提交、兩個檔案的提交及存在狀態，以及發現的問題。
 

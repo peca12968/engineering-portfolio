@@ -2,7 +2,9 @@
 
 以下為 AI 輔助開發的個人作品。數字來自可重跑的合成案例與自動化測試。
 
-**聲譯 VoiceTranslator**　將 C# 詞庫移植到 .NET WebAssembly，保留六語模板、口語別名與禮貌改寫。瀏覽器依原文、語言方向及語氣套用已確認的本機修正。自動測試核對 36 組語言方向和 Unicode 正規化。[實作與重跑](https://github.com/peca12968/VoiceTranslator/tree/2fd810c13cc9a8aaa37d3122b04b619b338fe954/web-demo) · [CI](https://github.com/peca12968/VoiceTranslator/actions/runs/46961852212) · [私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/voice-translator/)
+### 聲譯 VoiceTranslator
+
+將 C# 詞庫移植到 .NET WebAssembly，保留六語模板、口語別名與禮貌改寫。瀏覽器依原文、語言方向及語氣套用已確認的本機修正。自動測試核對 36 組語言方向和 Unicode 正規化。[實作與重跑](https://github.com/peca12968/VoiceTranslator/blob/2fd810c13cc9a8aaa37d3122b04b619b338fe954/web-demo/README.md) · [CI](https://github.com/peca12968/VoiceTranslator/actions/runs/46961852212) · [私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/voice-translator/)
 
 ### 禾日食堂｜點餐、營運與倉庫
 
