@@ -6,6 +6,14 @@
 
 履歷專案欄可從後端、資料與前端各選一則。[繁中履歷專案摘錄](resume-projects.md)
 
+## 合併後的維護入口
+
+- 工程發布與可靠性。[發布與測試](https://github.com/peca12968/ci-impact-planner/tree/main) · [服務觀測](https://github.com/peca12968/ci-impact-planner/tree/main/modules/slo-window)
+- 營運交班與知識檢索。[交班與排班](https://github.com/peca12968/handoff-desk/tree/main) · [手冊檢索](https://github.com/peca12968/handoff-desk/tree/main/modules/handbook-search)
+- 文件與媒體處理。[媒體處理](https://github.com/peca12968/take-splice/tree/main) · [文件轉 HTML](https://github.com/peca12968/take-splice/tree/main/modules/document-to-html)
+
+作品清單中的舊提交與 CI 連結對應當時的驗證版本。
+
 ## 依職缺挑一個作品開始
 
 - **AI 品質評測**　固定題庫和評讀條件，逐題檢查改版是否造成退步。用合成資料重現「總通過數增加，單題卻退步」的發布閘門。[離線評測實作與重跑](examples/assistant-eval/README.md) · [私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/assistant-eval/)
