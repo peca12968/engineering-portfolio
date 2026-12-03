@@ -38,7 +38,7 @@ Stockroom 到期交班可查即將到期與已回收的保留，透過 SQLite �
 
 ### 知識檢索與工單派送
 
-將 SQLite FTS5 搜尋與引用核對移入瀏覽器，保留 BM25 排名及舊引用，以 SHA-256 辨識改名的 Markdown。可確認新行號、篩選可靠引用並匯出 JSON。用測試逐筆比對瀏覽器與 Python 的核對結果。另以評估關卡核對 TF-IDF 工單模型的新增誤派及人工覆核量。[實作與重跑](https://github.com/peca12968/handbook-search/blob/e724df84ed431b67b4486ee159603dd2e0478c69/README.md) · [CI](https://github.com/peca12968/handbook-search/actions/runs/46983790219)
+將 SQLite FTS5 搜尋與引用核對移入瀏覽器，保留 BM25 排名及舊引用，以 SHA-256 辨識改名的 Markdown。可確認新行號、篩選可靠引用並匯出 JSON。以測試逐筆比對瀏覽器與 Python 的核對結果。新增可重新匯入的引用報告，以 SHA-256、原文與行號辨識再次改名。驗證跨資料夾匯入、舊報告相容與摘要相符但原文不符。[私人引用複核 Demo](https://peca-app-demos.peca12968.chatgpt.site/handbook-search/?mode=recheck)另以評估關卡核對 TF-IDF 工單模型的新增誤派及人工覆核量。[實作與重跑](https://github.com/peca12968/handbook-search/blob/fd0a5780b0bf98ce91b82ea23f1073e4e4c46527/README.md) · [CI](https://github.com/peca12968/handbook-search/actions/runs/47008285710)
 
 把 SQLite FTS5 編譯成 WebAssembly，在瀏覽器索引使用者選取的 Markdown。以 16 組關鍵字與路徑條件，比對 Python CLI 的排名、原文及行號；另外驗證匯入與搜尋期間沒有網路請求。[私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/handbook-search/)
 
