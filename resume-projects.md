@@ -30,7 +30,7 @@ Stockroom 到期交班可查即將到期與已回收的保留，透過 SQLite �
 
 ### 資料回溯與品質查核
 
-以 DuckDB 雙時間查詢比較 SKU 的價格生效區間，追查特價改期、歧義消解與同價換版，並以獨立重播核對 540 個微秒級時點在兩個截止點的價格與來源。固定舊訂單範圍的比較明細也可匯出為 Parquet。完整歷程驗證未改變單價的登錄版本，能在舊價格撤回時成為採用來源。DuckDB 在同一查詢巡檢多個 SKU，逐微秒核對缺價與歧義區間、保留候選來源，並重現 Windows exFAT 同名並行匯出防覆寫。瀏覽器逐區間展示兩個截止點的候選、撤回或生效判定，並可匯出精確時間與兩側價格狀態。[實作與重跑](https://github.com/peca12968/price-as-of/blob/ee2cb3c80d0a488efbce590857fe3247be104f8a/README.md) · [CI](https://github.com/peca12968/price-as-of/actions/runs/46995020649)
+以 DuckDB 雙時間查詢比較 SKU 的價格生效區間，追查特價改期、歧義消解與同價換版，並以獨立重播核對 540 個微秒級時點在兩個截止點的價格與來源。固定舊訂單範圍的比較明細也可匯出為 Parquet。完整歷程驗證未改變單價的登錄版本，能在舊價格撤回時成為採用來源。DuckDB 在同一查詢巡檢多個 SKU，逐微秒核對缺價與歧義區間、保留候選來源，並重現 Windows exFAT 同名並行匯出防覆寫。瀏覽器逐區間展示兩個截止點的候選、撤回或生效判定，並可匯出精確時間與兩側價格狀態。批次比較固定原截止日已成立的訂單，逐 SKU 加總數量加權差額，分開顯示增額、減額與兩次都缺少唯一價格的舊單。測試與 DuckDB 查核逐筆核對，涵蓋微秒界線、重複訂單及超出安全整數的差額。[私人批次訂單 Demo](https://peca-app-demos.peca12968.chatgpt.site/price-as-of/?mode=orders)[實作與重跑](https://github.com/peca12968/price-as-of/blob/7b02287fe40f09f307a9d1b235daa4d07f999566/README.md) · [CI](https://github.com/peca12968/price-as-of/actions/runs/47003012927)
 網頁版可載入自訂 CSV，逐微秒查核價格覆蓋並比較修訂差異。五份 DuckDB 範例與一份自訂 CSV 已逐項比對，手機可下載相同結果。[私人線上試用](https://peca-app-demos.peca12968.chatgpt.site/price-as-of/)
 
 
